@@ -58,9 +58,6 @@
 5. **启动游戏**：点左下「启动游戏」（走 `steam://rungameid/4150720`，不绕 Steam 校验）
 6. **换 mod**：停用 = 点「停用」（文件加 `.off` 后缀）；卸载 = 点「卸载」（从 `~mods` 删除）
 
-<p align="center">
-  <img src="docs/images/mod-card.png" alt="mod 卡片与选中指示" width="480"/>
-</p>
 
 ## 🧩 mod 管理说明
 
