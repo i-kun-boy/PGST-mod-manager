@@ -1,7 +1,7 @@
 # 影片（mp4）替换 mod 指南 — 实测版
 
 > 补充《制作 MOD 指南.md》§9 第 4 条"影片没有被验证可行的覆盖方式"——**现在已经验证通了**。
-> 样例 mod：`小唐OP替换`（替换简中/英文/日文三路进场 PV 为 xiaotang.mp4）。
+> 样例 mod：把简中/英文/日文三路进场 PV 替换为一段自备视频（示例源文件名 `xiaotang.mp4`，可换成任意视频）。
 > 日期：2026-12-09，游戏 buildid 27229662。
 
 ---
@@ -96,7 +96,7 @@ python modwork.py pack 小唐OP替换 --order 540 --display "小唐OP替换"
 
 ```
 启动游戏 → 警告页按两次回车 → OP 播放
-金甲骑士画面 = 成功（截图 docs\16-xiaotang-op-mod-verified.png / docs\17-...-2.png）
+金甲骑士画面 = 成功（截图 docs/images/movie-mod-verified.png / movie-mod-verified-2.png）
 黑红制作人员字幕 = 还是原版 = 容器没挂载或路径没改对
 ```
 
