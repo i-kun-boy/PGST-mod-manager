@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>PSTModManagerWPF</AssemblyName>
+    <RootNamespace>PstModManager</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon></ApplicationIcon>
+    <Version>1.0.2</Version>
+    <Product>酒鬼女神的酒诡 · MOD 管理器</Product>
+    <Company>PSTModKit</Company>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- 只带简中/英文卫星资源，其余 20+ 种 .NET 运行时语言包全部裁掉（约省 10MB） -->
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <!-- 发布版优化：单文件 + 自包含 + 压缩 + 去符号 -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <PublishTrimmed>false</PublishTrimmed>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.38.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- UI 美化素材：全部打包进 exe（Resource），运行时只用 pack:// 资源 URI -->
+    <Resource Include="Assets\bg_default.jpg" />
+    <Resource Include="Assets\char_a.png" />
+    <Resource Include="Assets\char_b.png" />
+    <Resource Include="Assets\btn_floral.png" />
+    <Resource Include="Assets\card_torn_strip.png" />
+    <Resource Include="Assets\ring_select.png" />
+    <Resource Include="Assets\cheer_select.png" />
+    <Resource Include="Assets\filter_light.png" />
+  </ItemGroup>
+
+</Project>

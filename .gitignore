@@ -1,0 +1,46 @@
+# ===== 用户数据 / 运行时产物（绝不上传）=====
+Data/
+mods/
+!mods/_modinfo模板/
+MyBg/
+backups/
+*.log
+crash.log
+selftest.log
+installed.ini
+
+# ===== 游戏侧部署产物 =====
+# 游戏目录里的 ~mods 不在本仓库，但防止误把游戏子目录当仓库根
+**/Content/Paks/~mods/
+
+# ===== 构建产物 =====
+bin/
+obj/
+publish/
+publish*/
+installer_out/
+*.user
+*.suo
+
+# ===== 打包中间产物 =====
+manager_clean_stage/
+stage/
+*.zip
+*.7z
+*.rar
+!samples/archives/*.zip
+!samples/archives/*.7z
+!samples/archives/*.rar
+
+# ===== IDE / 系统 =====
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ��Ŀ¼�� exe �Ǳ��ز��𸱱�������⣨������ Release��
+PSTModManagerWPF.exe
+!publish/
+PSTModManagerWPF.pdb
