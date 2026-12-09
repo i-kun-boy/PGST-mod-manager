@@ -1,7 +1,7 @@
 # 酒鬼女神的酒诡 · MOD 管理器（PST Mod Manager）
 
 <p align="center">
-  <img src="docs/images/main.png" alt="主界面" width="900"/>
+  <img src="docs/main-ui.png" alt="主界面" width="900"/>
 </p>
 
 **PST Mod Manager** 是一个为 Unreal Engine 5.8 IoStore 游戏《酒鬼女神的酒诡》（PUKEY GODDESS SHOT TRICK）定制的 Windows 桌面 MOD 管理器。WPF + .NET 8 单文件发布，零依赖开箱即用。
