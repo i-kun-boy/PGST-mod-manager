@@ -38,20 +38,21 @@
     <ProjectReference Include="PstModSdk\PstModSdk.csproj" />
   </ItemGroup>
 
-  <!-- 测试工程与 SDK 的 obj 是独立工程，别被主程序 glob 进来 -->
+  <!-- 独立工程目录整体排除（SDK/测试/示例都各自编译，主程序只 ProjectReference SDK） -->
   <ItemGroup>
     <None Remove="PstModSdk.Tests\**" />
     <Compile Remove="PstModSdk.Tests\**" />
-    <None Remove="PstModSdk\obj\**" />
-    <Compile Remove="PstModSdk\obj\**" />
-    <None Remove="PstModSdk\bin\**" />
-    <Compile Remove="PstModSdk\bin\**" />
+    <None Remove="PstModSdk\**" />
+    <Compile Remove="PstModSdk\**" />
+    <None Remove="SampleMod\**" />
+    <Compile Remove="SampleMod\**" />
   </ItemGroup>
 
   <!-- SDK 源码单独编译：主程序直接 ProjectReference 它的 DLL -->
   <Target Name="ExcludeSdkSources" BeforeTargets="CoreCompile">
     <ItemGroup>
       <Compile Remove="@(Compile)" Condition="$([System.String]::new('%(Compile.FullPath)').Contains('\PstModSdk\'))" />
+      <Compile Remove="@(Compile)" Condition="$([System.String]::new('%(Compile.FullPath)').Contains('\SampleMod\'))" />
     </ItemGroup>
   </Target>
 
