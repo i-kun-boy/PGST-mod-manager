@@ -24,6 +24,14 @@ public partial class App : Application
             return;
         }
 
+        // SDK 自检：PSTModManagerWPF.exe --sdktest —— 资产 API 全链路（解析/回退/覆盖/打包）
+        if (e.Args.Any(a => a.Equals("--sdktest", StringComparison.OrdinalIgnoreCase)))
+        {
+            var code = SdkSelfTest.Run(e.Args);
+            Shutdown(code);
+            return;
+        }
+
         DispatcherUnhandledException += OnUnhandled;
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
             CrashLog(args.ExceptionObject as Exception);

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -10,11 +10,11 @@
     <RootNamespace>PstModManager</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon></ApplicationIcon>
-    <Version>1.0.2</Version>
+    <Version>1.1.0</Version>
     <Product>酒鬼女神的酒诡 · MOD 管理器</Product>
     <Company>PSTModKit</Company>
     <InvariantGlobalization>false</InvariantGlobalization>
-    <!-- 只带简中/英文卫星资源，其余 20+ 种 .NET 运行时语言包全部裁掉（约省 10MB） -->
+    <!-- 只带简中/英文卫星资源，其余 20+ 种 .NET 运行时语言包全部裁掉 -->
     <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
     <!-- 发布版优化：单文件 + 自包含 + 压缩 + 去符号 -->
     <PublishSingleFile>true</PublishSingleFile>
@@ -32,6 +32,36 @@
   <ItemGroup>
     <PackageReference Include="SharpCompress" Version="0.38.0" />
   </ItemGroup>
+
+  <ItemGroup>
+    <!-- SDK：模组开发者唯一入口（资产 API / 清单 v2 / 加载器） -->
+    <ProjectReference Include="PstModSdk\PstModSdk.csproj" />
+  </ItemGroup>
+
+  <!-- 测试工程与 SDK 的 obj 是独立工程，别被主程序 glob 进来 -->
+  <ItemGroup>
+    <None Remove="PstModSdk.Tests\**" />
+    <Compile Remove="PstModSdk.Tests\**" />
+    <None Remove="PstModSdk\obj\**" />
+    <Compile Remove="PstModSdk\obj\**" />
+    <None Remove="PstModSdk\bin\**" />
+    <Compile Remove="PstModSdk\bin\**" />
+  </ItemGroup>
+
+  <!-- SDK 源码单独编译：主程序直接 ProjectReference 它的 DLL -->
+  <Target Name="ExcludeSdkSources" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Compile Remove="@(Compile)" Condition="$([System.String]::new('%(Compile.FullPath)').Contains('\PstModSdk\'))" />
+    </ItemGroup>
+  </Target>
+
+  <!-- 运行时把 tools\（retoc/repak/oo2core）带进输出目录：SDK 与容器打包都靠它 -->
+  <Target Name="CopyTools" AfterTargets="Build;Publish">
+    <ItemGroup>
+      <_ToolFiles Include="tools\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ToolFiles)" DestinationFiles="@(_ToolFiles->'$(OutDir)tools\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
 
   <ItemGroup>
     <!-- UI 美化素材：全部打包进 exe（Resource），运行时只用 pack:// 资源 URI -->
